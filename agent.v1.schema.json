@@ -42,12 +42,20 @@
       "type": "string",
       "enum": ["dynamic", "fixed"],
       "default": "dynamic",
-      "description": "How the agent selects a daemon. 'dynamic' = pick first online daemon. 'fixed' = use default_daemon_id."
+      "description": "Legacy, derived: does NOT decide where a session runs, runtimes does. The server re-derives it from runtimes on every write (a single daemon:<id> entry = 'fixed' on that id, any other range with a daemon entry = 'dynamic'); a range with no daemon entry leaves it as written, so it can read 'fixed' on an agent that runs on the server. Set runtimes instead."
     },
     "default_daemon_id": {
       "type": "string",
       "format": "uuid",
-      "description": "Daemon ID to use in fixed mode."
+      "description": "Legacy, derived from runtimes like daemon_mode (the id of a single daemon:<id> entry). Writing it alone does not put the agent on that machine: write runtimes: [\"daemon:<id>\"]."
+    },
+    "runtimes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^(server|daemon|daemon:.+)$" },
+      "minItems": 1,
+      "uniqueItems": true,
+      "default": ["server"],
+      "description": "Where this agent's sessions may run, and the only field that decides it. Entries: 'server' (a ud backend replica, no machine), 'daemon' (any online daemon of the owner), 'daemon:<full daemon uuid>' (that machine; list them with 'ud get daemon'). Omitted on create = [\"server\"], whatever daemon_mode / default_daemon_id say; omitted on update = leave the range alone. Order matters only when a daemon entry comes first and 'server' is also listed: the session starts on a daemon when one in the range is online, on the server otherwise."
     },
     "user_id": {
       "type": "string",

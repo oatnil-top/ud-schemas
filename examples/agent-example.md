@@ -2,7 +2,7 @@
 name: pr-reviewer
 display_name: PR Reviewer
 session_close: keep_pending
-daemon_mode: dynamic
+runtimes: [daemon]
 skills: [simplify]
 default_tags: [review, automated]
 default_board_id: 515d1f91-3aa7-42ef-b8f7-6e021a12051a
