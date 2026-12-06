@@ -65,6 +65,21 @@
       "type": "string",
       "format": "date-time",
       "description": "Timestamp of the last heartbeat."
+    },
+    "cordoned_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the daemon was cordoned. Present = the daemon takes no new sessions; sessions already on it keep running. Independent of status: an online daemon can be cordoned. Omitted when not cordoned."
+    },
+    "cordon_reason": {
+      "type": "string",
+      "enum": ["update", "manual"],
+      "description": "Who set the cordon: 'update' (the desktop app before installing an update; cleared when the daemon registers again) or 'manual' (a user; cleared only by uncordon). Omitted when not cordoned."
+    },
+    "drain_deadline": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Present = the daemon is draining: sessions still running at this time are ended. Omitted when not draining."
     }
   },
   "required": ["machine_name"]
