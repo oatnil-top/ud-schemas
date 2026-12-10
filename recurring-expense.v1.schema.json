@@ -11,6 +11,14 @@
     "spec": {
       "type": "object",
       "properties": {
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "readOnly": true,
+          "description": "Explorer folder the recurring expense is filed under (\"/a/b/\"); null = unfiled. Read-only in this document: it is set through the explorer (drag into a folder, folder rename or move) or the path field of the resource's update request (ud-all-in-one card d73ee206)."
+        },
         "name": {
           "type": "string",
           "maxLength": 255,

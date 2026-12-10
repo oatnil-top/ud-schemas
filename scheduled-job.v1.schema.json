@@ -5,6 +5,14 @@
   "description": "Schema for UnderControl scheduled job entities. Scheduled jobs run on a cron schedule to create tasks, generate AI summaries, trigger agents, or perform system maintenance.",
   "type": "object",
   "properties": {
+    "folder_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "readOnly": true,
+      "description": "Explorer folder the scheduled job is filed under (\"/a/b/\"); null = unfiled. Read-only in this document: it is set through the explorer (drag into a folder, folder rename or move) or the folderPath field of the resource's update request (ud-all-in-one card d73ee206). Not named path: payload.path is where a task_creation job puts the cards it creates."
+    },
     "id": {
       "type": "string",
       "format": "uuid",
