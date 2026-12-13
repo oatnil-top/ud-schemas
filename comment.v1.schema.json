@@ -47,6 +47,17 @@
           "type": "boolean",
           "default": false,
           "description": "Whether the comment thread is resolved. Only meaningful for top-level comments. Resolving hides the highlight and collapses the thread."
+        },
+        "resolved_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "readOnly": true,
+          "description": "When the thread was resolved. Set by the server when a top-level comment becomes resolved; null when it is open or annotated, and on threads resolved before this was recorded. A reply in a resolved thread reopens it and clears this (ud-all-in-one card 418a7d24)."
+        },
+        "resolved_by": {
+          "type": "string",
+          "readOnly": true,
+          "description": "User id of whoever resolved the thread: for an agent, the agent's own id, not the person it works for. Empty under the same conditions as resolved_at (ud-all-in-one card 418a7d24)."
         }
       },
       "required": ["task_id"],
