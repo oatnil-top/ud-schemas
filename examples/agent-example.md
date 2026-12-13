@@ -1,6 +1,7 @@
 ---
 name: pr-reviewer
 display_name: PR Reviewer
+description: "Reviews pull requests for quality, security and test coverage. Find it when a card links a PR that needs a review."
 session_close: keep_pending
 runtimes: [daemon]
 skills: [simplify]

@@ -131,6 +131,7 @@ kind: Agent
 spec:
   name: pr-reviewer
   display_name: "PR Reviewer"
+  description: "Reviews pull requests for quality, security and test coverage. Find it when a card links a PR that needs a review."
   skills: [code-reviewer, ud-cli]
   prompt: |
     You review the pull request linked from the card you are mentioned on...

@@ -30,6 +30,11 @@
       "maxLength": 255,
       "description": "Human-friendly display name (e.g., 'PR Reviewer')."
     },
+    "description": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "One sentence on what this agent does and when to hand work to it. Shown in 'ud get agents', in the roster other agents read, and on the agent's tile, so that people and agents can decide whether to use this agent without reading its prompt. Plain text, one line, at most 200 characters (CJK counts one each); write the first clause so it stands alone. Visible to everyone who can @mention the agent. Omitted on update = unchanged; \"\" clears it."
+    },
     "prompt": {
       "type": "string",
       "description": "Soul prompt — system instructions that define the agent's personality and behavior. In markdown frontmatter format, the body becomes the prompt."
