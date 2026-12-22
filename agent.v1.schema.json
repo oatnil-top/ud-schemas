@@ -51,6 +51,11 @@
       "default": "keep_pending",
       "description": "Behavior when the agent finishes work. 'keep_pending' = set task to pending for human review. 'auto_close' = close session automatically."
     },
+    "singleton_session": {
+      "type": "boolean",
+      "default": false,
+      "description": "true = the agent keeps one session per person: the same session across cards, one piece of work at a time. false = one session per card, several cards at once. Omitted on create = false; omitted on update = leave the stored value alone."
+    },
     "daemon_mode": {
       "type": "string",
       "enum": ["dynamic", "fixed"],
